@@ -51,10 +51,9 @@ Notes:
 - Project Atlas: BAIN/FOMOD packages — default **00 Core + 01 Textures - Vanilla + 07 Graphic Herbalism Patch**. Never install **06 Glow in the Dahrk Patch** (this setup does not use Glow in the Dahrk).
 - Morrowind Optimization Patch: default **00 Core only** via `install-mop.ps1` (skips Lake Fjalding, Chuzei, Weapon Sheathing, Better Vanilla Textures, GH patch).
 - Impact Effects / Lua Physics / Better VR Grabbing: flat OpenMW-Lua packs via `install-vr-gameplay-mods.ps1` (VR Grabbing strips `Better_VR_grabbing\` wrapper).
-- Optional extras (no fixed URL here): UMOPP, Dynamic Timescale.
 - Do **not** download or install Glow in the Dahrk.
 
-### Akella (required with Nexus)
+### Akella
 
 | What | URL / archive |
 |------|---------------|

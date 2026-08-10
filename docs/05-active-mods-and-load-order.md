@@ -50,21 +50,18 @@ MOP optional ESPs (`chuzei_helm_no_neck.esp`, `Lake Fjalding Anti-Suck.ESP`) are
 
 ## Not installed in MO2 (from original guide)
 
-- Unofficial Morrowind Official Plugins Patch (UMOPP)
 - Abot Silt Striders / Boats / Gondoliers
-- Dynamic Timescale
 - Ultimate Icon Replacer
 
 ## Downloads
 
 User typically leaves Nexus archives in `%USERPROFILE%\Downloads`; scripts stage them into `local/downloads/`. Typical set for this list:
 
-- Patch for Purists, UMOPP, MOP, Project Atlas, Height/Normal Maps
+- Patch for Purists, MOP, Project Atlas, Height/Normal Maps
 - Expansion Delay, Graphic Herbalism, Containers Animated, BBC
-- Nighttime Door Locks, Smart Ammo, NPC Schedule, Dynamic Timescale
+- Nighttime Door Locks, Smart Ammo, NPC Schedule
 - ModOrganizer-to-OpenMW 4.2.0 plugin
-- Optional: UMOPP, Dynamic Timescale
-- **Required with Nexus downloads:** `TES3Morrowind_s.zip` → MO2 mod **Akella** (`docs/00-download-links.md` / `01-akella.md`)
+- **Akella:** `TES3Morrowind_s.zip` → MO2 mod **Akella** (`docs/00-download-links.md` / `01-akella.md`)
 
 ## Export vs script cfg
 

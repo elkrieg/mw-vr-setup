@@ -44,8 +44,6 @@ $patterns = @(
   "OpenMW Impact Effects*",
   "Lua Physics*",
   "Better VR Grabbing*",
-  "Unofficial Morrowind Official Plugins*",
-  "Dynamic Timescale*",
   "OpenMW-VR-*",
   "Mod.Organizer-*"
 )
