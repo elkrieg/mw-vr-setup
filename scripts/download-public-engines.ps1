@@ -1,11 +1,12 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Download public (non-Nexus) engine/tool archives into local/downloads/.
+  Backup: ensure OpenMW-VR / MO2 archives exist under local/downloads/.
 
 .DESCRIPTION
-  Fetches OpenMW-VR and Mod Organizer 2 when missing.
-  All mods come from Nexus via the user (staged + sync / MO2).
+  Primary path is the user downloading engines into Downloads, then stage-downloads.ps1.
+  This script only downloads into local/downloads/ when a file is still missing
+  (or -Force). Prefer running after stage-downloads.ps1.
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
@@ -28,15 +29,21 @@ $items = @(
   }
 )
 
+$fetched = 0
 foreach ($item in $items) {
   $out = Join-Path $p.Downloads $item.Name
   if ((Test-Path $out) -and -not $Force) {
-    Write-Host "SKIP exists: $($item.Name)"
+    Write-Host "SKIP exists (user/staged): $($item.Name)"
     continue
   }
-  Write-Host "Downloading $($item.Name) ..."
+  Write-Host "FALLBACK download $($item.Name) ..."
   Invoke-WebRequest -Uri $item.Url -OutFile $out -UserAgent "mw-vr-setup"
   Write-Host ("OK {0:N1} MB" -f ((Get-Item $out).Length / 1MB))
+  $fetched++
 }
 
-Write-Host "Done. Files in $($p.Downloads)"
+if ($fetched -eq 0) {
+  Write-Host "No engine downloads needed. Files in $($p.Downloads)"
+} else {
+  Write-Host "Fetched $fetched engine archive(s) into $($p.Downloads)"
+}

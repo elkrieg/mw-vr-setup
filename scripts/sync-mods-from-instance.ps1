@@ -11,6 +11,17 @@ param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
   [string]$SourceMods = (Join-Path $env:LOCALAPPDATA "ModOrganizer\Morrowind\mods"),
   [string]$Modlist = "",
+  [string[]]$ExcludeMods = @(
+    "Akella",
+    "Graphic Herbalism",
+    "Smart Ammo for OpenMW-Lua",
+    "NPC Schedule",
+    "Project Atlas",
+    "Morrowind Optimization Patch",
+    "OpenMW Impact Effects",
+    "Lua Physics",
+    "Better VR Grabbing Update"
+  ),
   [switch]$Force
 )
 
@@ -29,6 +40,10 @@ $names = @(Get-EnabledModNamesFromModlist -ModlistPath $Modlist)
 if ($names.Count -eq 0) { throw "No enabled (+) mods in $Modlist" }
 
 foreach ($name in $names) {
+  if ($ExcludeMods -contains $name) {
+    Write-Host "SKIP (dedicated installer): $name"
+    continue
+  }
   $src = Join-Path $SourceMods $name
   $dst = Join-Path $p.MO2Mods $name
   if (-not (Test-Path $src)) {

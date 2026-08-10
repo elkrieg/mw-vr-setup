@@ -19,7 +19,7 @@ if (-not $Archive) {
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
   if (-not $hit) {
-    throw "No OpenMW-VR archive in $($p.Downloads). Run download-public-engines.ps1 first."
+    throw "No OpenMW-VR archive in $($p.Downloads). Put OpenMW-VR-*.exe in Downloads (stage) or let download-public-engines.ps1 fallback."
   }
   $Archive = $hit.FullName
 }

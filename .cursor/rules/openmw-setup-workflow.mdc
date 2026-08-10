@@ -10,7 +10,7 @@ Read and follow `AGENTS.md` in this repo.
 
 1. Maintain `TASKS.md` (gitignored) with checkboxes; update after each step.
 2. Prefer installs under `local/` (gitignored). See `paths.md` and `local/README.md`.
-3. **Session start:** greet → paste full **§User downloads** from `TASKS.md` / `docs/00-download-links.md` (Nexus table **and** Akella `TES3Morrowind_s.zip`) → **stop**. No downloads, staging, or install scripts until the user says they finished downloading. Expect archives in the user’s **Downloads** folder (`%USERPROFILE%\Downloads`), not necessarily `local/downloads/`. Never web-search for mod URLs. No full-disk searches.
-4. After user confirms: **resolve Morrowind path** (agent: Steam libraries / existing cfgs / ask user — no whole-disk crawl). Save `local/morrowind-path.txt`, then **use `scripts/`** only (`complete-local-setup.ps1` with that path). Scripts write `local/OpenMW-VR/openmw.cfg`. No manual MO2 Export.
+3. **Session start:** greet → paste full **§User downloads** from `TASKS.md` / `docs/00-download-links.md` (engines + Nexus table **and** Akella `TES3Morrowind_s.zip`) → **stop**. No downloads, staging, or install scripts until the user says they finished downloading. Expect archives in the user’s **Downloads** folder (`%USERPROFILE%\Downloads`), not necessarily `local/downloads/`. Never web-search for mod URLs. No full-disk searches.
+4. After user confirms: **resolve Morrowind path** (agent: Steam libraries / existing cfgs / ask user — no whole-disk crawl). Save `local/morrowind-path.txt`, then **use `scripts/`** only (`complete-local-setup.ps1` with that path). Setup **stages first**; engine self-download is backup only if missing. Scripts write `local/OpenMW-VR/openmw.cfg`. No manual MO2 Export.
 
 Templates: `config-reference/`.

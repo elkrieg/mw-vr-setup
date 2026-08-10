@@ -571,5 +571,4 @@ encoding=win1252
 data-local="?userdata?data"
 data="__MORROWIND_DATA__"
 data="__OPENMW_VR__\resources\vfs-mw"
-content=smart-ammo.omwscripts
 config="?userconfig?"
