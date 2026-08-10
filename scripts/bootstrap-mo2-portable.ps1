@@ -5,20 +5,18 @@
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
-  [string]$MorrowindPath = "C:\Program Files (x86)\Steam\steamapps\common\Morrowind"
+  [string]$MorrowindPath
 )
 
 . (Join-Path $PSScriptRoot "_common.ps1")
 $ErrorActionPreference = "Stop"
 $p = Get-SetupPaths -RepoRoot $RepoRoot -MorrowindPath $MorrowindPath
+$MorrowindPath = $p.Morrowind
 $tmplRoot = Join-Path $p.ConfigRef "mo2-portable"
 $exe = Join-Path $p.MO2 "ModOrganizer.exe"
 
 if (-not (Test-Path $exe)) {
   throw "MO2 not installed at $($p.MO2) - run install-mo2.ps1 first."
-}
-if (-not (Test-Path $MorrowindPath)) {
-  throw "Morrowind not found at $MorrowindPath - pass -MorrowindPath"
 }
 if (-not (Test-Path $tmplRoot)) {
   throw "Missing templates: $tmplRoot"

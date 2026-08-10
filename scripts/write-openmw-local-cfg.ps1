@@ -9,7 +9,7 @@
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
-  [string]$MorrowindPath = "C:\Program Files (x86)\Steam\steamapps\common\Morrowind"
+  [string]$MorrowindPath
 )
 
 . (Join-Path $PSScriptRoot "_common.ps1")

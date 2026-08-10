@@ -14,9 +14,9 @@ All `local/...` paths are relative to this repository root.
 | `local/staging/` | Temporary extract folders |
 | `local/OpenMW-VR/` | OpenMW-VR install, `openmw_vr.exe` |
 
-| `local/OpenMW-VR/openmw.cfg` | **Local config** — MO2 export target (mod list) |
+| `local/OpenMW-VR/openmw.cfg` | **Local config** — written by `write-openmw-local-cfg.ps1` (mod list) |
 | `local/MO2/` | Portable Mod Organizer 2 (+ portable instance data) |
-| `local/MO2/plugins/` | OpenMW Export plugin (`OpenMWExport.py`) |
+| `local/MO2/plugins/` | ModOrganizer-to-OpenMW (`OpenMWExport.py`) |
 | `local/MO2/mods/` | Installed mod folders (portable instance) |
 | `local/MO2/profiles/Default/` | `modlist.txt`, `loadorder.txt`, `plugins.txt` |
 | `local/MO2/ModOrganizer.ini` | Portable instance marker/settings |
@@ -28,12 +28,12 @@ All `local/...` paths are relative to this repository root.
 
 Ensure folders exist before install (see `local/README.md`).
 
-## External (ask user; machine-specific)
+## External (ask user if agent cannot resolve; machine-specific)
 
 | What | Typical location | Notes |
 |------|------------------|-------|
 | User Downloads (Nexus) | `%USERPROFILE%\Downloads` | Default place user drops Nexus archives; staged by `stage-downloads.ps1` |
-| Steam Morrowind GOTY | Steam `steamapps/common/Morrowind` | Base ESMs / BSA / `Data Files` |
+| Steam Morrowind GOTY | Steam `steamapps/common/Morrowind` | Agent resolves → `local/morrowind-path.txt`; base ESMs / BSA / `Data Files` |
 | OpenMW user `openmw.cfg` | `%USERPROFILE%\Documents\My Games\OpenMW\openmw.cfg` | Fallbacks, vfs-mw, resources, scripts |
 | OpenMW `settings.cfg` | same folder | VR, terrain, water, saves |
 | OpenMW log | same folder `openmw.log` | Troubleshooting |
@@ -49,8 +49,8 @@ When writing configs or commands, use these tokens and resolve them on the curre
 | `$REPO` | Absolute path to this repository root |
 | `$OPENMW_VR` | `$REPO/local/OpenMW-VR` |
 | `$MO2` | `$REPO/local/MO2` |
-| `$MO2_INSTANCE` | `$REPO/local/MO2-instance` |
-| `$MORROWIND` | User’s Steam Morrowind folder |
+| `$MO2_INSTANCE` | `$REPO/local/MO2` (portable) |
+| `$MORROWIND` | From `local/morrowind-path.txt` or user (agent resolves) |
 | `$OPENMW_USER` | User’s `Documents/My Games/OpenMW` folder |
 
 Example PowerShell:
@@ -58,5 +58,7 @@ Example PowerShell:
 ```powershell
 $REPO = (Resolve-Path ".").Path   # from repo root
 $OPENMW_VR = Join-Path $REPO "local\OpenMW-VR"
-$MORROWIND = "<ask user>"
+$MORROWIND = (Get-Content (Join-Path $REPO "local\morrowind-path.txt") -Raw).Trim()
 ```
+
+Scripts accept `-MorrowindPath` or read `local/morrowind-path.txt`. There is **no** hardcoded Steam default.

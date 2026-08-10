@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Patch local/MO2/plugins/OpenMWExport.py so Export always writes

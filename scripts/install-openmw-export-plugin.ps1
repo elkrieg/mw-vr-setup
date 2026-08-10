@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Install ModOrganizer-to-OpenMW plugin files into local/MO2/plugins/.
@@ -40,4 +40,6 @@ if ($ico) {
 
 Write-Host "Installed + patched OpenMWExport.py into $($p.MO2Plugins)"
 Write-Host "Export is forced to local\OpenMW-VR\openmw.cfg"
-Write-Host "Restart MO2, then Tools -> Export to OpenMW"
+Write-Host "Export plugin installed (ModOrganizer-to-OpenMW)."
+Write-Host "Initial local cfg also comes from write-openmw-local-cfg.ps1."
+Write-Host "Later: Tools -> Export to OpenMW if you change mods in MO2."

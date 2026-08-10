@@ -11,5 +11,6 @@
 +Expansion Delay
 +Normal Maps
 +Morrowind Optimization Patch
++Graphic Herbalism
 *DLC: Bloodmoon
 *DLC: Tribunal

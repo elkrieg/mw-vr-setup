@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   Fetches OpenMW-VR and Mod Organizer 2 when missing.
-  All mods (including Smart Ammo) come from Nexus via the user.
+  All mods come from Nexus via the user (staged + sync / MO2).
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,

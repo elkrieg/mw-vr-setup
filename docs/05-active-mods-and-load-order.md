@@ -3,7 +3,7 @@
 Snapshot reference from a working MO2 instance (see `config-reference/`).  
 Sources: `config-reference/MO2-modlist.txt`, `MO2-loadorder.txt`, `openmw.cfg.mo2-export`
 
-On a new machine, recreate this under `local/MO2-instance/` and export to `local/OpenMW-VR/openmw.cfg`.
+On a new machine, recreate this under `local/MO2/` via setup scripts; `write-openmw-local-cfg.ps1` writes `local/OpenMW-VR/openmw.cfg`.
 
 ## MO2 mod list (left pane)
 
@@ -21,6 +21,7 @@ On a new machine, recreate this under `local/MO2-instance/` and export to `local
 | Yes | Normal Maps |
 | Yes | Morrowind Optimization Patch |
 | Yes | Near Vanilla Road Sign Replacer |
+| Yes | Graphic Herbalism |
 
 DLC markers in modlist: Tribunal, Bloodmoon (base Morrowind implied).
 
@@ -38,12 +39,12 @@ DLC markers in modlist: Tribunal, Bloodmoon (base Morrowind implied).
 10. Containers Animated.esp  
 11. NearVanillaRoadSigns.esp  
 
-`smart-ammo.omwscripts` stays in the user `openmw.cfg` (`content=`), not necessarily in MO2 loadorder.
+`smart-ammo.omwscripts` stays in the user `openmw.cfg` (`content=`), not necessarily in MO2 loadorder.  
+Graphic Herbalism is meshes-only (no `.esp`); needs OpenMW `graphic herbalism = true` (in `settings.cfg`).
 
 ## Not installed in MO2 (from original guide)
 
 - Unofficial Morrowind Official Plugins Patch (UMOPP)
-- Graphic Herbalism (OpenMW)
 - Abot Silt Striders / Boats / Gondoliers
 - Dynamic Timescale
 - Ultimate Icon Replacer
@@ -56,13 +57,13 @@ User typically leaves Nexus archives in `%USERPROFILE%\Downloads`; scripts stage
 - Expansion Delay, Graphic Herbalism, Containers Animated, BBC
 - Nighttime Door Locks, Smart Ammo, Dynamic Timescale
 - ModOrganizer-to-OpenMW 4.2.0 plugin
-- Optional: Graphic Herbalism (OpenMW), UMOPP, Dynamic Timescale
+- Optional: UMOPP, Dynamic Timescale
 - **Required with Nexus downloads:** `TES3Morrowind_s.zip` → MO2 mod **Akella** (`docs/00-download-links.md` / `01-akella.md`)
 
 ## Visual mods note
 
 **Height Maps** and **Normal Maps** (Project Atlas companions) change visuals. Disable in MO2 if you want strictly vanilla look in VR.
 
-## After export
+## After local cfg write
 
 Expected `content=` lines in the **local** `openmw.cfg` (plus any `.omwscripts` kept in user cfg) should match the load order above.

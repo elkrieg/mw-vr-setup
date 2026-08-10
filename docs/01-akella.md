@@ -4,6 +4,8 @@ Install Akella as a normal **MO2 asset mod**.
 
 ## Source
 
+- Download: https://www.zoneofgames.ru/games/elder_scrolls_3_morrowind_the/files/6589.html (Русификатор звук — оригинальный)
+- Game page: https://www.zoneofgames.ru/games/elder_scrolls_3_morrowind_the/
 - Archive: `TES3Morrowind_s.zip` (~194 MB)
 - Preferred drop zone: `%USERPROFILE%\Downloads` → staged to `local/downloads/TES3Morrowind_s.zip`
 
@@ -30,7 +32,7 @@ OpenMW loads it via MO2 Export `data=` like any other mod.
 powershell -ExecutionPolicy Bypass -File scripts/install-akella.ps1
 ```
 
-`-Force` reinstalls the mod folder from the zip. Script enables **Akella** in the modlist; then **Export to OpenMW**.
+`-Force` reinstalls the mod folder from the zip. Script enables **Akella** in the modlist; re-run `write-openmw-local-cfg.ps1` if needed (setup already does).
 
 ## Verify
 

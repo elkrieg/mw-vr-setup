@@ -8,13 +8,14 @@
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
+  [string]$MorrowindPath,
   [string]$OpenMWUserDir = (Join-Path $env:USERPROFILE "Documents\My Games\OpenMW"),
   [switch]$SkipSettings
 )
 
 . (Join-Path $PSScriptRoot "_common.ps1")
 $ErrorActionPreference = "Stop"
-$p = Get-SetupPaths -RepoRoot $RepoRoot
+$p = Get-SetupPaths -RepoRoot $RepoRoot -MorrowindPath $MorrowindPath
 Ensure-Directory $OpenMWUserDir
 
 if (-not (Test-Path $p.OpenMWVR)) {
@@ -32,6 +33,8 @@ if ($bak) { Write-Host "Backup: $bak" }
 $text = Get-Content $refUser -Raw
 $text = $text.Replace('__OPENMW_VR__', $p.OpenMWVR)
 $text = $text.Replace('__OPENMW_VR_FWD__', (ConvertTo-FwdSlash $p.OpenMWVR))
+$text = $text.Replace('__MORROWIND_DATA__', $p.MorrowindData)
+$text = $text.Replace('__MORROWIND_DATA_FWD__', (ConvertTo-FwdSlash $p.MorrowindData))
 [System.IO.File]::WriteAllText($userCfg, $text)
 Write-Host "Wrote $userCfg"
 Select-String -Path $userCfg -Pattern '^(resources=|data=|content=)' | ForEach-Object { $_.Line }

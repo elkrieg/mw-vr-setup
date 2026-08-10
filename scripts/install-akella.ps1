@@ -117,6 +117,6 @@ $liveModlist = Join-Path $p.MO2 "profiles\Default\modlist.txt"
 Ensure-ModlistEntry -ModlistPath $liveModlist -Name $ModName
 
 Write-Host "Akella installed as MO2 mod: $dest"
-Write-Host "Enabled in modlist. Re-export OpenMW or re-run write-openmw-local-cfg.ps1."
+Write-Host "Enabled in modlist. Re-run write-openmw-local-cfg.ps1 if local openmw.cfg is stale."
 $global:LASTEXITCODE = 0
 exit 0

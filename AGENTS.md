@@ -20,33 +20,39 @@ On a fresh setup session:
 
 Only then continue:
 
-1. Stage archives from the user’s Downloads (default) via `scripts/stage-downloads.ps1` / `complete-local-setup.ps1` (`-StageFrom` defaults to `~/Downloads`).
-2. Run the rest of install/configure with scripts only (below).
-3. Update `TASKS.md` after each meaningful step.
-
-**Do not** run wide filesystem searches. Use `paths.md` / `local/README.md` and ask the user for anything unknown.
+1. **Resolve Morrowind install path (agent, not a dedicated search script).**
+   - Check `local/morrowind-path.txt` if present.
+   - Otherwise use normal clues: Steam `libraryfolders.vdf` → `steamapps/common/Morrowind` with `Data Files/Morrowind.esm`, existing OpenMW/MO2 configs that already point at a game path.
+   - **Do not** crawl the whole disk.
+   - If found: may briefly confirm with the user; then save one line to `local/morrowind-path.txt` and pass `-MorrowindPath` into setup scripts.
+   - If not found: **ask the user** for the path; save it the same way.
+2. Stage archives from the user’s Downloads (default) via `scripts/stage-downloads.ps1` / `complete-local-setup.ps1` (`-StageFrom` defaults to `~/Downloads`).
+3. Run the rest of install/configure with scripts only (below), always with a known Morrowind path.
+4. Update `TASKS.md` after each meaningful step.
 
 ### 3. Install / configure — use scripts only
 
 **Do not re-derive install logic in chat.** See `scripts/README.md`.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/complete-local-setup.ps1
+powershell -ExecutionPolicy Bypass -File scripts/complete-local-setup.ps1 -MorrowindPath "<resolved path>"
 ```
+
+(Or rely on `local/morrowind-path.txt` after the agent wrote it.)
 
 That chain:
 
-1. Download public engines  
-2. Stage user archives (Nexus + Akella) from Downloads by default  
-3. Install OpenMW-VR + MO2  
-4. Bootstrap portable MO2 (`portable.txt` lock)  
-5. Install + patch OpenMW export → always `local/OpenMW-VR/openmw.cfg`  
-6. Sync mods / Smart Ammo  
-7. Install Akella as MO2 mod (`local/MO2/mods/Akella`)  
-8. Write local + user OpenMW configs  
+1. Download public engines (skip if already in Downloads / `local/downloads/`)
+2. Stage user archives (Nexus + Akella) from Downloads by default
+3. Install OpenMW-VR + MO2
+4. Bootstrap portable MO2 (`portable.txt` lock)
+5. Install + patch ModOrganizer-to-OpenMW (MO2 plugin)
+6. Sync mods from existing MO2 instance (incl. Smart Ammo)
+7. Install Akella as MO2 mod (`local/MO2/mods/Akella`)
+8. Write local `openmw.cfg` via `write-openmw-local-cfg.ps1` + user OpenMW configs
 9. Create `local/bin/MO2.lnk` + `OpenMW-Launcher.lnk`
 
-Then user: MO2 → **Export to OpenMW** once (confirm path is local).
+Local cfg is written by scripts; ModOrganizer-to-OpenMW stays installed for MO2 Export when needed.
 
 ## Key paths
 
@@ -54,19 +60,20 @@ Then user: MO2 → **Export to OpenMW** once (confirm path is local).
 |------|------|
 | Launchers | `local/bin/MO2.lnk`, `local/bin/OpenMW-Launcher.lnk` |
 | OpenMW-VR | `local/OpenMW-VR/` |
-| Local cfg (MO2 export) | `local/OpenMW-VR/openmw.cfg` |
+| Local cfg (script-written) | `local/OpenMW-VR/openmw.cfg` |
 | MO2 portable | `local/MO2/` (`portable.txt`, `mods/`, `profiles/`) |
+| Morrowind path cache | `local/morrowind-path.txt` (one absolute path; agent-written) |
 | Config reference | `config-reference/` |
 | Scripts | `scripts/` |
 | User Downloads (Nexus default) | `%USERPROFILE%\Downloads` → staged into `local/downloads/` |
 | User cfg | `%USERPROFILE%\Documents\My Games\OpenMW\` |
-| Steam Morrowind | ask / typical Steam `steamapps/common/Morrowind` |
+| Steam Morrowind | resolved per machine → cache / `-MorrowindPath` |
 
 ## Config model
 
 | File | Role |
 |------|------|
-| `local/OpenMW-VR/openmw.cfg` | MO2 export (`data=` / `content=`) |
+| `local/OpenMW-VR/openmw.cfg` | Mod `data=` / `content=` from `write-openmw-local-cfg.ps1` |
 | User `openmw.cfg` | Fallbacks, `vfs-mw`, `resources=`, `.omwscripts` |
 
 Masters order: Morrowind → Tribunal → Bloodmoon (else OpenMW shows `!` on Bloodmoon).

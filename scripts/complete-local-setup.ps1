@@ -8,17 +8,18 @@
   2) stage archives from user Downloads (Nexus + Akella TES3Morrowind_s.zip)
   3) install OpenMW-VR + MO2
   4) bootstrap portable MO2 (portable.txt lock + profiles + ini)
-  5) install + patch OpenMW export plugin (force local openmw.cfg)
+  5) install + patch ModOrganizer-to-OpenMW export plugin
   6) sync mods from existing MO2 instance (or skip)
-  7) install Smart Ammo + Akella (MO2 asset mod)
+  7) install Akella (MO2 asset mod)
   8) write local openmw.cfg + apply user config/settings
   9) create local/bin MO2.lnk + OpenMW-Launcher.lnk
 
   User archives (Nexus + Akella) must already be available under -StageFrom (default ~/Downloads).
+  MorrowindPath: pass explicitly or ensure local/morrowind-path.txt exists (agent resolves / asks).
 #>
 param(
   [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
-  [string]$MorrowindPath = "C:\Program Files (x86)\Steam\steamapps\common\Morrowind",
+  [string]$MorrowindPath,
   [string]$StageFrom = (Join-Path $env:USERPROFILE "Downloads"),
   [string]$SourceMods = (Join-Path $env:LOCALAPPDATA "ModOrganizer\Morrowind\mods"),
   [switch]$SkipDownload,
@@ -30,6 +31,13 @@ param(
 
 $ErrorActionPreference = "Stop"
 $here = $PSScriptRoot
+. (Join-Path $here "_common.ps1")
+if ($MorrowindPath) {
+  $MorrowindPath = Save-MorrowindPath -RepoRoot $RepoRoot -MorrowindPath $MorrowindPath
+} else {
+  $MorrowindPath = Resolve-MorrowindPath -RepoRoot $RepoRoot
+}
+Write-Host "Morrowind: $MorrowindPath"
 
 function Invoke-Step {
   param([string]$Name, [string]$File, [hashtable]$StepArgs = @{})
@@ -76,12 +84,6 @@ if (-not $SkipModSync) {
   }
 }
 
-try {
-  Invoke-Step "Smart Ammo mod folder" "install-smart-ammo-mod.ps1" @{ RepoRoot = $RepoRoot }
-} catch {
-  Write-Host "WARN smart ammo: $($_.Exception.Message)"
-}
-
 if (-not $SkipAkella) {
   try {
     $akellaArgs = @{
@@ -101,7 +103,8 @@ Invoke-Step "Write local openmw.cfg" "write-openmw-local-cfg.ps1" @{
 }
 
 Invoke-Step "Apply user OpenMW config" "apply-openmw-user-config.ps1" @{
-  RepoRoot = $RepoRoot
+  RepoRoot      = $RepoRoot
+  MorrowindPath = $MorrowindPath
 }
 
 Invoke-Step "local/bin launchers" "install-local-bin.ps1" @{
@@ -112,4 +115,4 @@ Write-Host ""
 Write-Host "COMPLETE"
 Write-Host "Launch MO2:  $RepoRoot\local\bin\MO2.lnk"
 Write-Host "Launch MW:   $RepoRoot\local\bin\OpenMW-Launcher.lnk"
-Write-Host "Then in MO2: Tools -> Export to OpenMW (should write local\OpenMW-VR\openmw.cfg)"
+Write-Host "Local openmw.cfg already written by write-openmw-local-cfg.ps1."

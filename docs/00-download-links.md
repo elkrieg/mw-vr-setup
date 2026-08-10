@@ -29,18 +29,22 @@ Drop zone (user): `%USERPROFILE%\Downloads` (default). Optional: `local/download
 | Near Vanilla Road Sign Replacer | https://www.nexusmods.com/morrowind/mods/44957 |
 | Normal maps (Atlas companion) | https://www.nexusmods.com/morrowind/mods/50586 |
 | Smart Ammo for OpenMW-Lua | https://www.nexusmods.com/morrowind/mods/51274 |
+| Graphic Herbalism (OpenMW) | https://www.nexusmods.com/morrowind/mods/46599 |
 
 Notes:
 
 - Nighttime Door Locks: prefer **NighttimeDoorLocks-LD Purists Version** if listed under Optional.
 - Height Maps: optional/height-map files from Atlas / Normal Maps pages; skip for vanilla look.
-- Optional extras (no fixed URL here): Graphic Herbalism (OpenMW), UMOPP, Dynamic Timescale.
+- Graphic Herbalism: use **00 Core + Vanilla Meshes** from the archive (OpenMW; `graphic herbalism = true` in settings).
+- Optional extras (no fixed URL here): UMOPP, Dynamic Timescale.
 
 ### Akella (required with Nexus)
 
-| What | Archive |
-|------|---------|
-| Akella | `TES3Morrowind_s.zip` (~194 MB) |
+| What | URL / archive |
+|------|---------------|
+| Akella (звук, оригинал) | https://www.zoneofgames.ru/games/elder_scrolls_3_morrowind_the/files/6589.html → `TES3Morrowind_s.zip` (~194 MB) |
+
+Game page (список переводов): https://www.zoneofgames.ru/games/elder_scrolls_3_morrowind_the/
 
 Drop `TES3Morrowind_s.zip` in the same Downloads folder as the Nexus archives. Installed as MO2 mod **Akella** by `scripts/install-akella.ps1` during `complete-local-setup.ps1` (see `01-akella.md`).
 

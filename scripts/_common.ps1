@@ -9,11 +9,64 @@ function Get-RepoRoot {
   return (Resolve-Path (Join-Path $ScriptsDir "..")).Path
 }
 
+function Get-MorrowindPathFile {
+  param([string]$RepoRoot = (Get-RepoRoot))
+  return (Join-Path $RepoRoot "local\morrowind-path.txt")
+}
+
+function Resolve-MorrowindPath {
+  <#
+  .SYNOPSIS
+    Resolve Morrowind install path from -MorrowindPath or local/morrowind-path.txt.
+    Detection/asking the user is the agent's job — scripts only consume a known path.
+  #>
+  param(
+    [string]$RepoRoot = (Get-RepoRoot),
+    [string]$MorrowindPath
+  )
+  $path = $null
+  if ($MorrowindPath -and $MorrowindPath.Trim()) {
+    $path = $MorrowindPath.Trim().Trim('"')
+  } else {
+    $file = Get-MorrowindPathFile -RepoRoot $RepoRoot
+    if (Test-Path $file) {
+      $path = (Get-Content $file -Raw).Trim().Trim('"')
+    }
+  }
+  if (-not $path) {
+    throw @"
+Morrowind path unknown. Agent must resolve it (Steam libraries / existing cfgs) or ask the user,
+then pass -MorrowindPath or write one line to $(Get-MorrowindPathFile -RepoRoot $RepoRoot)
+"@
+  }
+  if (-not (Test-Path $path)) {
+    throw "Morrowind path does not exist: $path"
+  }
+  $esm = Join-Path $path "Data Files\Morrowind.esm"
+  if (-not (Test-Path $esm)) {
+    throw "Morrowind.esm not found under: $path (expected Data Files\Morrowind.esm)"
+  }
+  return (Resolve-Path $path).Path
+}
+
+function Save-MorrowindPath {
+  param(
+    [Parameter(Mandatory)][string]$MorrowindPath,
+    [string]$RepoRoot = (Get-RepoRoot)
+  )
+  $resolved = Resolve-MorrowindPath -RepoRoot $RepoRoot -MorrowindPath $MorrowindPath
+  $file = Get-MorrowindPathFile -RepoRoot $RepoRoot
+  Ensure-Directory (Split-Path $file -Parent)
+  Set-Content -Path $file -Value $resolved -Encoding UTF8
+  return $resolved
+}
+
 function Get-SetupPaths {
   param(
     [string]$RepoRoot = (Get-RepoRoot),
-    [string]$MorrowindPath = "C:\Program Files (x86)\Steam\steamapps\common\Morrowind"
+    [string]$MorrowindPath
   )
+  $mw = Resolve-MorrowindPath -RepoRoot $RepoRoot -MorrowindPath $MorrowindPath
   [pscustomobject]@{
     RepoRoot       = $RepoRoot
     Downloads      = Join-Path $RepoRoot "local\downloads"
@@ -24,8 +77,9 @@ function Get-SetupPaths {
     MO2Plugins     = Join-Path $RepoRoot "local\MO2\plugins"
     MO2Overwrite   = Join-Path $RepoRoot "local\MO2\overwrite"
     ConfigRef      = Join-Path $RepoRoot "config-reference"
-    Morrowind      = $MorrowindPath
-    MorrowindData  = Join-Path $MorrowindPath "Data Files"
+    Morrowind      = $mw
+    MorrowindData  = Join-Path $mw "Data Files"
+    MorrowindFile  = Get-MorrowindPathFile -RepoRoot $RepoRoot
     OpenMWUser     = Join-Path $env:USERPROFILE "Documents\My Games\OpenMW"
     SevenZip       = (Get-7ZipPath)
   }
