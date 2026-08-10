@@ -1,0 +1,4 @@
+Morrowind - Invalidation.bsa
+Morrowind.bsa
+Tribunal.bsa
+Bloodmoon.bsa

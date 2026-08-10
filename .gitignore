@@ -1,0 +1,6 @@
+# Agent task tracker — local session state
+TASKS.md
+
+# Install / staging workspace (keep local/README.md only)
+local/*
+!local/README.md
